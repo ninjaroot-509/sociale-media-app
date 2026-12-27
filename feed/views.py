@@ -23,7 +23,7 @@ def home(request):
 
 class CategoryView(View):
     def get(self, *args, **kwargs):
-        category = Category.objects.get(slug=self.kwargs['slug'])
+        category = get_object_or_404(Category, slug=self.kwargs['slug'])
         art = Art.objects.filter(category=category, is_active=True)
         context = {
             'object_list': art,
